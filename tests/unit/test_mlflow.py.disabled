@@ -1,0 +1,24 @@
+import mlflow
+import mlflow.sklearn
+from sklearn.linear_model import LinearRegression
+import numpy as np
+
+# Set tracking URI
+mlflow.set_tracking_uri("http://127.0.0.1:5000")
+
+# Create experiment
+mlflow.set_experiment("test_experiment")
+
+with mlflow.start_run():
+    # Simple test model
+    X = np.array([[1, 1], [1, 2], [2, 2], [2, 3]])
+    y = np.dot(X, np.array([1, 2])) + 3
+
+    model = LinearRegression()
+    model.fit(X, y)
+
+    # Log parameters and metrics
+    mlflow.log_param("n_samples", len(X))
+    mlflow.log_metric("score", model.score(X, y))
+
+    print("MLflow test completed!")

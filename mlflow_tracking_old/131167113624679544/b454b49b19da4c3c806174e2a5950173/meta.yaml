@@ -1,0 +1,14 @@
+artifact_uri: file:C:/Users/fraca/OneDrive/Desktop/comprarata_ml/comprarata-mlops/mlflow_tracking/131167113624679544/b454b49b19da4c3c806174e2a5950173/artifacts
+end_time: 1760331446856
+entry_point_name: ''
+experiment_id: '131167113624679544'
+lifecycle_stage: active
+run_id: b454b49b19da4c3c806174e2a5950173
+run_name: scraping_run_20251013_015604
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1760331364265
+status: 3
+tags: []
+user_id: fraca

@@ -1,0 +1,14 @@
+artifact_uri: file:C:/Users/fraca/OneDrive/Desktop/comprarata_ml/comprarata-mlops/mlflow_tracking/394099115128763668/8bc8474a7bce4cf4a0a5d76d296b358c/artifacts
+end_time: 1762129285921
+entry_point_name: ''
+experiment_id: '394099115128763668'
+lifecycle_stage: active
+run_id: 8bc8474a7bce4cf4a0a5d76d296b358c
+run_name: sedate-newt-849
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1762129285860
+status: 3
+tags: []
+user_id: fraca

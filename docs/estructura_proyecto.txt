@@ -1,0 +1,112 @@
+Proyecto: c:\Users\fraca\OneDrive\Desktop\comprarata_ml
+
+Estructura (hasta 4 niveles):
+
+├── comprarata-mlops\
+│   ├── .env.example
+│   ├── .gitignore
+│   ├── Dockerfile
+│   ├── README.md
+│   ├── RESUMEN_SCRAPING.md
+│   ├── api_products_20251102_195615.json
+│   ├── comanods_proyectos.txt
+│   ├── conf\
+│   │   ├── README.md
+│   │   ├── base\
+│   │   │   ├── catalog.yml
+│   │   │   ├── parameters.yml
+│   │   │   ├── parameters_data_processing.yml
+│   │   │   ├── parameters_machine_learning.yml
+│   │   │   └── parameters_scraping.yml
+│   │   └── logging.yml
+│   ├── create_analisys_tables.py
+│   ├── debug_config.py
+│   ├── debug_jumbo.py
+│   ├── debug_lider.py
+│   ├── debug_lider_improved.py
+│   ├── debug_santa_isabel.py
+│   ├── debug_tottus.py
+│   ├── debug_unimarc.py
+│   ├── docker-compose.yml
+│   ├── extractor_lider_mejorado.py
+│   ├── jumbo_debug.png
+│   ├── lider_debug.html
+│   ├── lider_debug_improved.html
+│   ├── mlflow_tracking_old\
+│   │   ├── .trash\
+│   │   ├── 131167113624679544\
+│   │   │   ├── ...
+│   │   ├── 288412417157492694\
+│   │   │   ├── ...
+│   │   ├── 394099115128763668\
+│   │   │   ├── ...
+│   │   ├── mlflow.db
+│   │   └── models\
+│   ├── notebooks\
+│   │   └── .gitkeep
+│   ├── pyproject.toml
+│   ├── requeriments.txt
+│   ├── requirements.txt
+│   ├── scripts\
+│   │   └── setup_scheduler.ps1
+│   ├── scripts_analisis\
+│   │   ├── __init__.py
+│   │   ├── analisis_estadisticas.py
+│   │   ├── comparacion_ipc.py
+│   │   ├── deteccion_ofertas.py
+│   │   └── env_utils.py
+│   ├── sql\
+│   │   └── tablas_analisis.sql
+│   ├── src\
+│   │   └── comprarata_mlops\
+│   │       ├── __init__.py
+│   │       ├── __main__.py
+│   │       ├── api_rest\
+│   │       ├── dashboard\
+│   │       ├── pipeline_registry.py
+│   │       ├── pipelines\
+│   │       ├── settings.py
+│   │       └── utils\
+│   ├── static_data_test_20251102_194254.json
+│   ├── test_both_sites.py
+│   ├── test_database.py
+│   ├── test_ml_pipeline.py
+│   ├── test_mlflow.py
+│   ├── test_mlflow_simple.py
+│   ├── test_pipeline_complete.py
+│   └── tests\
+│       ├── __init__.py
+│       ├── pipelines\
+│       │   ├── __init__.py
+│       │   ├── data_processing\
+│       │   ├── machine_learning\
+│       │   └── scraping\
+│       └── test_run.py
+├── mlflow_tracking\
+│   ├── .trash\
+│   ├── artifacts\
+│   ├── mlflow.db
+│   └── models\
+├── readme.md
+├── src\
+│   └── comprarata_mlops\
+│       └── pipelines\
+│           └── feature_engineering\
+├── structure.py
+└── venv\
+    ├── .gitignore
+    ├── Include\
+    │   └── site\
+    │       └── python3.13\
+    ├── Lib\
+    │   └── site-packages\
+    │       ├── ... (paquetes instalados)
+    ├── Scripts\
+    │   └── ...
+    ├── etc\
+    │   └── ...
+    ├── pyvenv.cfg
+    └── share\
+        └── ...
+
+Nota: Las secciones con "..." indican múltiples entradas similares omitidas para brevedad.

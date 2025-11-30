@@ -1,0 +1,14 @@
+artifact_uri: file:C:/Users/fraca/OneDrive/Desktop/comprarata_ml/comprarata-mlops/mlflow_tracking/288412417157492694/cc9a7ac96a6a49eea5c5dca4985e1e57/artifacts
+end_time: 1762129077270
+entry_point_name: ''
+experiment_id: '288412417157492694'
+lifecycle_stage: active
+run_id: cc9a7ac96a6a49eea5c5dca4985e1e57
+run_name: rf_price_prediction_20251102_2117
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1762129072721
+status: 3
+tags: []
+user_id: fraca

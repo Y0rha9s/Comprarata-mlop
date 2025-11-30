@@ -1,0 +1,63 @@
+services:
+  # Servicio principal (FastAPI)
+  - type: web
+    name: comprarata-api
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: DATABASE_URL
+        fromDatabase:
+          name: comprarata-db
+          property: connectionString
+
+  # Dashboard (Streamlit)
+  - type: web
+    name: comprarata-dashboard
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt && python -m playwright install chromium
+    startCommand: streamlit run src/comprarata_mlops/dashboard/main.py --server.port=$PORT --server.address=0.0.0.0 --server.headless=true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+
+  # MLflow Server
+  - type: web
+    name: comprarata-mlflow
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: pip install mlflow psycopg2-binary
+    startCommand: mlflow server --host 0.0.0.0 --port $PORT --backend-store-uri $DATABASE_URL --default-artifact-root ./mlruns
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: DATABASE_URL
+        fromDatabase:
+          name: comprarata-db
+          property: connectionString
+
+  # Scraping Cron Job (diario 3 AM)
+  - type: cron
+    name: comprarata-scraper
+    env: python
+    region: oregon
+    schedule: "0 3 * * *"
+    buildCommand: pip install -r requirements.txt && python -m playwright install chromium
+    startCommand: python run_scraping.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+
+databases:
+  - name: comprarata-db
+    databaseName: comprarata
+    user: comprarata_user
+    plan: free

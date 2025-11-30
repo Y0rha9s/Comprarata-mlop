@@ -1,0 +1,125 @@
+# Configuración general del scraping
+scraping:
+  max_pages_per_site: 4
+  delay_range:
+    min: 4
+    max: 10
+  max_retries: 3
+  timeout: 15
+
+  # Sitios activos
+  enabled_sites:
+    lider:
+      name: "Lider"
+      enabled: true
+      urls:
+        - "https://www.lider.cl/supermercado/category/Carnes_y_Pescados/Todas_las_Carnes"
+        - "https://www.lider.cl/supermercado/category/Bebidas_y_Snacks/Bebidas"
+        - "https://www.lider.cl/supermercado/category/Lacteos_y_Refrigerados/Leches"
+        - "https://super.lider.cl/browse/panaderia-y-pasteleria/panaderia-granel/tradicional/73535247_87066079_10579506"
+
+    santa_isabel:
+      name: "Santa Isabel"
+      enabled: true
+      urls:
+        - "https://www.santaisabel.cl/lacteos-y-quesos/queseria"
+        - "https://www.santaisabel.cl/carnes-y-pescados"
+        - "https://www.santaisabel.cl/panaderia-y-pasteleria/panaderia-granel"
+
+    unimarc:
+      name: "Unimarc"
+      enabled: true
+      urls:
+        # Base (el sitio requiere renderizado JS; se usa fallback Playwright)
+        - "https://www.unimarc.cl/"
+
+    alvi:
+      name: "Alvi"
+      enabled: true
+      urls:
+        - "https://www.alvi.cl/category/lacteos-refrigerados-y-huevos/quesos"
+
+    tottus:
+      name: "Tottus"
+      enabled: true
+      urls:
+        - "https://www.tottus.cl/tottus-cl/lista/CATG27090/Vacuno"
+
+
+
+# Configuración de API
+api:
+  base_url: "https://comprarata.cl/api/endpoints"
+  timeout: 30
+  max_products_per_request: 50
+
+# Configuración de calidad de datos
+data_quality:
+  min_price: 100  # Precio mínimo válido en pesos chilenos
+  max_price: 100000  # Precio máximo válido
+  min_name_length: 3
+  required_fields:
+    - nombre
+    - precio
+    - tienda
+
+# MLflow tracking (modo local con archivos)
+mlflow:
+  tracking_uri: "file:./mlflow_tracking"  # Sin servidor, solo archivos
+  experiment_name: "comprarata_scraping"
+  experiment_per_site: true  # Un experimento por sitio
+  log_artifacts: true
+  log_models: true
+  model_name: "comprarata_price_predictor"
+  # Umbrales para promoción a Production
+  production_thresholds:
+    min_r2: 0.7            # R² mínimo
+    max_mae: 5000          # MAE máximo
+    max_rmse: 10000        # RMSE máximo
+
+# Logging estructurado
+logging:
+  level: "INFO"
+  json: true  # Logs en formato JSON
+  log_to_file: true
+  max_log_size_mb: 10
+
+# Configuración del Dashboard
+dashboard:
+  title: "CompraRata MLOps Dashboard"
+  refresh_interval: 30  # Segundos
+  max_experiments: 20
+  chart_height: 400
+
+#data preparation
+data_preparation:
+  target_column: "price"
+  test_size: 0.2           # 20% para test
+  random_state: 42
+  min_samples: 10
+
+random_forest:
+  n_estimators: 100        # Número de árboles
+  max_depth: 10            # Profundidad máxima
+  min_samples_split: 5
+  min_samples_leaf: 2
+  random_state: 42
+
+
+
+# Monitoreo y alertas
+monitoring:
+  email:
+    enabled: true
+    smtp_server: smtp.gmail.com
+    smtp_port: 587
+    from_email: alerts@comprarata.cl
+    to_emails:
+      - admin@comprarata.cl
+  alerts:
+    - type: scraping_failure
+      threshold: 3
+    - type: low_coverage
+      threshold: 0.5
+    - type: model_degradation
+      threshold: 0.1

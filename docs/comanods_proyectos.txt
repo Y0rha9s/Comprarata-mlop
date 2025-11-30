@@ -1,0 +1,233 @@
+================================================================================
+COMANDOS DEL PROYECTO COMPRARATA MLOPS
+Agosto - Septiembre 2025
+================================================================================
+
+## ESTRUCTURA DE DIRECTORIOS IMPORTANTE
+Raíz del proyecto: C:\Users\fraca\OneDrive\Desktop\comprarata_ml\comprarata-mlops\
+
+================================================================================
+1. COMANDOS DE AMBIENTE Y SETUP
+================================================================================
+
+# Activar ambiente virtual (SIEMPRE PRIMERO)
+Ruta: Raíz del proyecto
+Comando: venv\Scripts\activate
+Para qué: Activar el ambiente virtual Python con todas las dependencias
+
+# Instalar dependencias
+Ruta: Raíz del proyecto
+Comando: pip install -r requirements.txt
+Para qué: Instalar todas las librerías necesarias del proyecto
+
+================================================================================
+2. COMANDOS DE MLFLOW TRACKING
+================================================================================
+
+# Iniciar MLflow UI (servidor de tracking)
+Ruta: Raíz del proyecto
+Comando: mlflow server --backend-store-uri file:./mlflow_tracking --default-artifact-root ./mlflow_tracking/artifacts --host 127.0.0.1 --port 5000
+Para qué: Iniciar interfaz web de MLflow para ver experimentos, modelos y métricas
+Acceso: http://localhost:5000
+
+# Alternativa simple (si el comando largo falla)
+Ruta: Raíz del proyecto
+Comando: mlflow ui
+Para qué: Iniciar MLflow con configuración por defecto
+
+================================================================================
+3. COMANDOS DE SCRAPING
+================================================================================
+
+# Ejecutar scraping de supermercados
+Ruta: Raíz del proyecto
+Comando: python src/comprarata_mlops/pipelines/scraping/nodes.py
+Para qué: Scrapear productos de Lider, Jumbo, etc y guardar en BD remota
+Resultado: Productos guardados en BD (productos_catalogo + precios_historial)
+
+# Debug de sitios específicos
+Ruta: Raíz del proyecto
+Comando: python debug_lider.py
+Para qué: Depurar scraping solo de Lider
+
+Comando: python debug_jumbo.py
+Para qué: Depurar scraping solo de Jumbo
+
+================================================================================
+4. COMANDOS DE FEATURE ENGINEERING
+================================================================================
+
+# Test de feature engineering
+Ruta: Raíz del proyecto
+Comando: python test_feature_engineering.py
+Para qué: Probar extracción de 29 características de productos
+Resultado: DataFrame con features calculadas (price_per_unit, marca, etc)
+
+================================================================================
+5. COMANDOS DE MACHINE LEARNING
+================================================================================
+
+# Entrenar modelo RandomForest
+Ruta: Raíz del proyecto
+Comando: python test_ml_pipeline.py
+Para qué: Entrenar modelo de predicción de precios y registrar en MLflow
+Resultado:
+  - Modelo guardado en MLflow Model Registry (price_predictor_rf v1)
+  - Métricas: RMSE, R², CV scores
+  - Feature importance
+
+# Verificar MLflow simple (test)
+Ruta: Raíz del proyecto
+Comando: python test_mlflow_simple.py
+Para qué: Verificar que MLflow funciona correctamente
+
+================================================================================
+6. COMANDOS DE API ML (FASTAPI)
+================================================================================
+
+# Iniciar API de predicción de precios
+Ruta: Raíz del proyecto
+Comando: python -m src.comprarata_mlops.pipelines.api_ml.main
+Para qué: Iniciar servidor FastAPI para servir modelo ML
+Acceso: http://localhost:8000
+Documentación: http://localhost:8000/docs
+
+# Endpoints disponibles:
+GET  /           - Health check (verificar si modelo está cargado)
+POST /predict    - Predecir precio de un producto
+GET  /model-info - Información del modelo cargado
+
+# Ejemplo de uso (curl):
+curl -X POST "http://localhost:8000/predict" -H "Content-Type: application/json" -d "{\"nombre\": \"Pollo Pechuga 1kg\", \"tienda\": \"Lider\", \"categoria\": \"Carnes\"}"
+
+================================================================================
+7. COMANDOS DE TESTING
+================================================================================
+
+# Test de base de datos
+Ruta: Raíz del proyecto
+Comando: python test_database.py
+Para qué: Verificar conexión con BD remota
+
+# Test de pipeline completo
+Ruta: Raíz del proyecto
+Comando: python test_pipeline_complete.py
+Para qué: Ejecutar pipeline end-to-end (scraping → features → ML)
+
+# Test de ambos sitios
+Ruta: Raíz del proyecto
+Comando: python test_both_sites.py
+Para qué: Probar scraping de múltiples supermercados
+
+================================================================================
+8. COMANDOS DE DASHBOARD (SI EXISTE)
+================================================================================
+
+# Iniciar dashboard Streamlit
+Ruta: Raíz del proyecto
+Comando: streamlit run src/comprarata_mlops/dashboard/main.py
+Para qué: Iniciar dashboard web interactivo
+Acceso: http://localhost:8501
+
+================================================================================
+9. COMANDOS DE CONFIGURACIÓN
+================================================================================
+
+# Editar configuración del proyecto
+Archivo: conf/base/parameters.yml
+Para qué: Configurar sitios, delays, calidad de datos, MLflow, etc.
+
+# Ver configuración actual
+Ruta: Raíz del proyecto
+Comando: python -c "import yaml; print(yaml.safe_load(open('conf/base/parameters.yml')))"
+Para qué: Verificar que la configuración YAML es válida
+
+================================================================================
+10. FLUJO DE TRABAJO TÍPICO
+================================================================================
+
+## Para desarrollo diario:
+
+1. Abrir 3 terminales en VS Code:
+
+TERMINAL 1 - MLflow:
+cd comprarata-mlops
+venv\Scripts\activate
+mlflow server --backend-store-uri file:./mlflow_tracking --default-artifact-root ./mlflow_tracking/artifacts --host 127.0.0.1 --port 5000
+
+TERMINAL 2 - API ML:
+cd comprarata-mlops
+venv\Scripts\activate
+python -m src.comprarata_mlops.pipelines.api_ml.main
+
+TERMINAL 3 - Trabajo/Testing:
+cd comprarata-mlops
+venv\Scripts\activate
+# Aquí ejecutar comandos de scraping, testing, entrenamiento, etc.
+
+2. Abrir navegadores:
+- MLflow UI: http://localhost:5000
+- API Docs: http://localhost:8000/docs
+- Dashboard: http://localhost:8501 (si aplica)
+
+================================================================================
+11. ESTRUCTURA DE DATOS
+================================================================================
+
+Base de datos remota: https://comprarata.cl
+API endpoint: https://comprarata.cl/api/endpoints
+
+Tablas principales:
+- productos_catalogo: Información estática de productos
+- precios_historial: Historial de precios por fecha/tienda
+
+MLflow local:
+- ./mlflow_tracking/: Experimentos y artifacts
+- ./mlflow_tracking/artifacts/: Modelos guardados
+
+================================================================================
+12. TROUBLESHOOTING COMÚN
+================================================================================
+
+# Si MLflow no arranca:
+mkdir mlflow_tracking
+mkdir mlflow_tracking\artifacts
+
+# Si API no encuentra el modelo:
+1. Verificar en http://localhost:5000 que existe "price_predictor_rf" en Models
+2. Re-entrenar: python test_ml_pipeline.py
+
+# Si hay problemas de imports:
+- Verificar que estás en la raíz del proyecto
+- Verificar que el ambiente virtual está activado (venv)
+
+# Si el scraping falla:
+- Verificar conexión a internet
+- Verificar que las URLs en parameters.yml son correctas
+- Revisar delays (pueden necesitar ser más largos)
+
+================================================================================
+13. COMANDOS DE LIMPIEZA (USAR CON CUIDADO)
+================================================================================
+
+# Limpiar cache de Python
+Comando: find . -type d -name __pycache__ -exec rm -rf {} +
+Para qué: Eliminar archivos .pyc compilados
+
+# Resetear MLflow (BORRA TODOS LOS EXPERIMENTOS)
+Comando: rm -rf mlflow_tracking
+Para qué: Empezar desde cero con MLflow
+
+================================================================================
+NOTAS IMPORTANTES:
+================================================================================
+
+1. SIEMPRE activar el ambiente virtual antes de ejecutar cualquier comando
+2. MLflow debe estar corriendo para que funcione el tracking y la API
+3. Los puertos 5000 (MLflow) y 8000 (FastAPI) deben estar libres
+4. La BD remota debe estar accesible para guardar productos
+5. Las carpetas mlflow_tracking/ se crean en la RAÍZ del proyecto
+
+================================================================================
+FIN DEL DOCUMENTO
+================================================================================

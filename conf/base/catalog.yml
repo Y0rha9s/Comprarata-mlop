@@ -1,0 +1,14 @@
+# Raw data
+raw_products:
+  type: pandas.ParquetDataSet
+  filepath: data/01_raw/products.parquet
+
+# Processed data
+featured_products:
+  type: pickle.PickleDataSet
+  filepath: data/04_feature/featured_products.pkl
+
+# ML models
+trained_model:
+  type: joblib.JobLibDataSet
+  filepath: data/06_models/model.joblib

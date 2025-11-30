@@ -1,0 +1,10 @@
+artifact_location: file:C:/Users/fraca/OneDrive/Desktop/comprarata_ml/comprarata-mlops/mlflow_tracking/288412417157492694/models/m-f68c51f86f8542dd92bb2e01b2c8d0ad/artifacts
+creation_timestamp: 1762129073400
+experiment_id: '288412417157492694'
+last_updated_timestamp: 1762129077256
+model_id: m-f68c51f86f8542dd92bb2e01b2c8d0ad
+model_type: null
+name: random_forest_model
+source_run_id: cc9a7ac96a6a49eea5c5dca4985e1e57
+status: 2
+status_message: null
